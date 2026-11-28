@@ -10,7 +10,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ hero }: HeroSectionProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <section className="bg-[#FAF8F3] border-b border-[#E4DFD3]">
@@ -40,15 +40,15 @@ export function HeroSection({ hero }: HeroSectionProps) {
             {/* Parallel Bilingual Inscription */}
             <div className="pt-1 pb-2 border-y border-[#E4DFD3]">
               <p
+                dir={language === 'en' ? 'rtl' : 'ltr'}
+                lang={language === 'en' ? 'ur' : 'en'}
                 className={
                   language === 'en'
                     ? 'urdu-script text-lg text-[#14532D]'
                     : 'latin-script text-sm font-medium text-[#14532D]'
                 }
               >
-                {language === 'en'
-                  ? 'تلنگانہ اسٹیٹ اردو اکیڈمی — زبان، ادب اور دکنی تہذیب کا امین'
-                  : 'Telangana State Urdu Academy — Preserving Urdu Letters & Deccani Heritage'}
+                {t.brand.parallelInscription}
               </p>
             </div>
 

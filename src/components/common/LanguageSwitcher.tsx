@@ -34,7 +34,7 @@ export function LanguageSwitcher({ surface = 'dark' }: LanguageSwitcherProps) {
         onClick={() => setLanguage('en')}
         aria-pressed={language === 'en'}
         lang="en"
-        className={`px-2.5 py-1 text-xs rounded-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer latin-script leading-none ${getButtonClasses(
+        className={`h-7 inline-flex items-center justify-center px-2.5 text-xs rounded-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer latin-script leading-none ${getButtonClasses(
           language === 'en'
         )}`}
       >
@@ -45,7 +45,7 @@ export function LanguageSwitcher({ surface = 'dark' }: LanguageSwitcherProps) {
         onClick={() => setLanguage('ur')}
         aria-pressed={language === 'ur'}
         lang="ur"
-        className={`px-2.5 py-1 text-xs rounded-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer urdu-script leading-tight ${getButtonClasses(
+        className={`h-7 inline-flex items-center justify-center px-2.5 text-xs rounded-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer urdu-script leading-normal ${getButtonClasses(
           language === 'ur'
         )}`}
       >

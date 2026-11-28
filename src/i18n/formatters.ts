@@ -1,10 +1,12 @@
 import type {
+  ContentStatus,
   ContentTranslation,
   LanguageCode,
   LocalizedText,
   MultilingualEntity,
   ResolvedTranslation,
 } from '../types';
+import { getLanguageConfig } from './config';
 
 const URDU_MONTHS = [
   'جنوری',
@@ -78,6 +80,37 @@ export function getPublishedLanguages(entity: MultilingualEntity): LanguageCode[
   return langs;
 }
 
+/**
+ * Summarizes independent per-language publishing status for CMS editorial workflows
+ * without requiring both translations to be complete before publishing.
+ */
+export function getTranslationStatusSummary(entity: MultilingualEntity): {
+  en: ContentStatus | 'MISSING';
+  ur: ContentStatus | 'MISSING';
+  publishedLanguages: LanguageCode[];
+  isPartiallyPublished: boolean;
+} {
+  const enStatus = entity.translations.en?.status ?? 'MISSING';
+  const urStatus = entity.translations.ur?.status ?? 'MISSING';
+  const publishedLanguages = getPublishedLanguages(entity);
+  return {
+    en: enStatus,
+    ur: urStatus,
+    publishedLanguages,
+    isPartiallyPublished: publishedLanguages.length === 1,
+  };
+}
+
+export function formatNumber(value: number, language: LanguageCode): string {
+  try {
+    return new Intl.NumberFormat(getLanguageConfig(language).locale, {
+      useGrouping: true,
+    }).format(value);
+  } catch {
+    return String(value);
+  }
+}
+
 export function formatDisplayDate(isoDate: string, language: LanguageCode): string {
   const parts = isoDate.split('-').map(Number);
   if (parts.length !== 3 || parts.some(Number.isNaN)) {
@@ -87,6 +120,7 @@ export function formatDisplayDate(isoDate: string, language: LanguageCode): stri
   const monthIndex = Math.max(0, Math.min(11, month - 1));
 
   if (language === 'ur') {
+    // Keep day-month-year natural reading order in Urdu RTL using clean Western Arabic numerals
     return `${day} ${URDU_MONTHS[monthIndex]} ${year}`;
   }
   return `${day} ${EN_MONTHS[monthIndex]} ${year}`;

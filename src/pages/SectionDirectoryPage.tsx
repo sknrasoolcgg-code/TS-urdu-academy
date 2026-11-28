@@ -26,6 +26,8 @@ import {
   type DetailModalPayload,
 } from '../components/common/ContentDetailModal';
 import { LightboxModal } from '../components/common/LightboxModal';
+import { Pagination } from '../components/common/Pagination';
+import { BiDiText } from '../components/common/BiDiText';
 
 export type DirectorySectionType =
   | 'about'
@@ -59,6 +61,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
 
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [queryText, setQueryText] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [detailItem, setDetailItem] = useState<DetailModalPayload | null>(null);
   const [lightboxState, setLightboxState] = useState<{
     images: MediaAsset[];
@@ -78,6 +81,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
   useEffect(() => {
     setCategoryFilter('all');
     setQueryText('');
+    setCurrentPage(1);
     setContactSubmitted(false);
     let active = true;
 
@@ -138,7 +142,8 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
             summary: resolved.translation.summary,
             body: resolved.translation.body,
             metadataLine: [formatDisplayDate(match.announcementDate, language)],
-            referenceNumber: `${t.home.refPrefix} ${match.referenceNumber}`,
+            referenceLabel: t.home.refPrefix,
+            referenceNumber: match.referenceNumber,
             resolvedLanguage: resolved.resolvedLanguage,
             isFallback: resolved.isFallback,
             attachments: match.attachments,
@@ -255,9 +260,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
             <section className="space-y-3">
               <h2 className="text-2xl font-semibold text-[#0B3B2E]">{t.directory.aboutIntroTitle}</h2>
               <p className="text-[15px] text-[#202A25]/85 leading-relaxed">
-                {language === 'en'
-                  ? 'Telangana State Urdu Academy serves as an institutional platform dedicated to the preservation, study, publication, and public promotion of Urdu language, classical and contemporary literature, and Deccani cultural heritage across Telangana.'
-                  : 'تلنگانہ اسٹیٹ اردو اکیڈمی تلنگانہ بھر میں اردو زبان، کلاسیکی و معاصر ادب اور دکنی تہذیبی ورثے کے تحفظ، مطالعے، اشاعت اور عوامی فروغ کے لیے وقف ایک ریاستی ادبی و ثقافتی ادارہ ہے۔'}
+                {t.directory.aboutIntroBody}
               </p>
             </section>
 
@@ -265,17 +268,13 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
               <div className="p-6 bg-white border border-[#E4DFD3] space-y-2.5">
                 <h3 className="text-lg font-semibold text-[#14532D]">{t.directory.visionTitle}</h3>
                 <p className="text-sm text-[#202A25]/85 leading-relaxed">
-                  {language === 'en'
-                    ? 'To nurture a vibrant, accessible, and enduring ecosystem for Urdu letters, research, and bilingual scholarship for future generations.'
-                    : 'آنے والی نسلوں کے لیے اردو ادب، تحقیق اور دو لسانی علمی مکالمے کا ایک پائیدار اور ہمہ گیر ماحول استوار کرنا۔'}
+                  {t.directory.visionBody}
                 </p>
               </div>
               <div className="p-6 bg-white border border-[#E4DFD3] space-y-2.5">
                 <h3 className="text-lg font-semibold text-[#14532D]">{t.directory.missionTitle}</h3>
                 <p className="text-sm text-[#202A25]/85 leading-relaxed">
-                  {language === 'en'
-                    ? 'To support writers, libraries, educators, and cultural forums through transparent academic schemes, quality publications, and modern digital outreach.'
-                    : 'شفاف تعلیمی اسکیموں، معیاری مطبوعات اور جدید ڈیجیٹل ذرائع کے توسط سے مصنفین، کتب خانوں، اساتذہ اور ادبی انجمنوں کی سرپرستی کرنا۔'}
+                  {t.directory.missionBody}
                 </p>
               </div>
             </div>
@@ -284,25 +283,14 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
               <h2 className="text-2xl font-semibold text-[#0B3B2E]">{t.directory.administrationTitle}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {[
-                  {
-                    role: { en: 'Chairperson', ur: 'صدر / چیئرپرسن' },
-                    name: { en: '[Configurable in CMS]', ur: '[سی ایم ایس سے قابلِ اندراج]' },
-                  },
-                  {
-                    role: { en: 'Director / Secretary', ur: 'ڈائریکٹر / سکریٹری' },
-                    name: { en: '[Configurable in CMS]', ur: '[سی ایم ایس سے قابلِ اندراج]' },
-                  },
-                  {
-                    role: { en: 'Editorial & Research Committee', ur: 'مجلسِ ادارت و تحقیق' },
-                    name: { en: '[Configurable in CMS]', ur: '[سی ایم ایس سے قابلِ اندراج]' },
-                  },
-                ].map((office, idx) => (
+                  t.directory.adminChairRole,
+                  t.directory.adminDirectorRole,
+                  t.directory.adminCommitteeRole,
+                ].map((roleLabel, idx) => (
                   <div key={idx} className="p-5 bg-white border border-[#E4DFD3] space-y-1">
-                    <p className="text-xs font-medium text-[#8A6B38]">
-                      {getLocalizedText(office.role, language)}
-                    </p>
+                    <p className="text-xs font-medium text-[#8A6B38]">{roleLabel}</p>
                     <p className="text-sm font-semibold text-[#202A25]">
-                      {getLocalizedText(office.name, language)}
+                      {t.directory.configurableInCms}
                     </p>
                   </div>
                 ))}
@@ -311,33 +299,43 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
           </div>
         )}
 
-        {section === 'news' && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <input
-                type="search"
-                value={queryText}
-                onChange={(e) => setQueryText(e.target.value)}
-                placeholder={t.directory.searchWithin}
-                className="w-full sm:w-80 px-4 py-2.5 bg-white border border-[#E4DFD3] text-sm text-[#202A25] focus:outline-none focus:border-[#14532D]"
-              />
-            </div>
+        {section === 'news' && (() => {
+          const filteredNews = news.filter((item) => {
+            const res = resolvePublishedTranslation(item, language);
+            if (!res) return false;
+            if (!queryText.trim()) return true;
+            const q = queryText.toLowerCase();
+            return (
+              res.translation.title.toLowerCase().includes(q) ||
+              res.translation.summary.toLowerCase().includes(q)
+            );
+          });
+          const pageSize = 4;
+          const totalPages = Math.max(1, Math.ceil(filteredNews.length / pageSize));
+          const safePage = Math.min(currentPage, totalPages);
+          const paginatedNews = filteredNews.slice((safePage - 1) * pageSize, safePage * pageSize);
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {news
-                .filter((item) => {
-                  const res = resolvePublishedTranslation(item, language);
-                  if (!res) return false;
-                  if (!queryText.trim()) return true;
-                  const q = queryText.toLowerCase();
-                  return (
-                    res.translation.title.toLowerCase().includes(q) ||
-                    res.translation.summary.toLowerCase().includes(q)
-                  );
-                })
-                .map((story) => {
+          return (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <input
+                  type="search"
+                  dir="auto"
+                  value={queryText}
+                  onChange={(e) => {
+                    setQueryText(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder={t.directory.searchWithin}
+                  className="w-full sm:w-80 px-4 py-2.5 bg-white border border-[#E4DFD3] text-sm text-[#202A25] focus:outline-none focus:border-[#14532D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {paginatedNews.map((story) => {
                   const resolved = resolvePublishedTranslation(story, language);
                   if (!resolved) return null;
+                  const itemDir = resolved.resolvedLanguage === 'ur' ? 'rtl' : 'ltr';
                   return (
                     <article key={story.id} className="bg-white border border-[#E4DFD3] flex flex-col">
                       {story.featuredImage && (
@@ -374,8 +372,23 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                           </span>
                           <span aria-hidden="true">·</span>
                           <span>{formatDisplayDate(story.publishedDate, language)}</span>
+                          {resolved.isFallback && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-[#8A6B38]">
+                                {resolved.resolvedLanguage === 'en'
+                                  ? t.language.englishOnlyNotice
+                                  : t.language.urduOnlyNotice}
+                              </span>
+                            </>
+                          )}
                         </div>
-                        <h2 className="text-lg font-semibold text-[#202A25]">
+                        <h2
+                          dir={itemDir}
+                          className={`text-lg font-semibold text-[#202A25] ${
+                            itemDir === 'rtl' ? 'urdu-script' : 'latin-script'
+                          }`}
+                        >
                           <button
                             type="button"
                             onClick={() =>
@@ -398,106 +411,213 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                             {resolved.translation.title}
                           </button>
                         </h2>
-                        <p className="text-sm text-[#52606D]">{resolved.translation.summary}</p>
+                        <p
+                          dir={itemDir}
+                          className={`text-sm text-[#52606D] ${
+                            itemDir === 'rtl' ? 'urdu-script' : 'latin-script'
+                          }`}
+                        >
+                          {resolved.translation.summary}
+                        </p>
                       </div>
                     </article>
                   );
                 })}
-            </div>
-          </div>
-        )}
-
-        {section === 'announcements' && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-1">
-                {['all', 'academic-schemes', 'publication-grants', 'official-circulars'].map(
-                  (slug) => {
-                    const label =
-                      slug === 'all'
-                        ? t.directory.allFilter
-                        : announcements.find((a) => a.category.slug === slug)?.category.name[
-                            language
-                          ] ?? slug;
-                    return (
-                      <button
-                        key={slug}
-                        type="button"
-                        onClick={() => setCategoryFilter(slug)}
-                        className={`px-3.5 py-2 text-xs font-medium rounded-xs cursor-pointer transition-colors ${
-                          categoryFilter === slug
-                            ? 'bg-[#14532D] text-[#FAF8F3]'
-                            : 'bg-white border border-[#E4DFD3] text-[#202A25] hover:bg-[#F2EEE4]'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  }
-                )}
               </div>
 
-              <input
-                type="search"
-                value={queryText}
-                onChange={(e) => setQueryText(e.target.value)}
-                placeholder={t.directory.searchWithin}
-                className="w-full sm:w-72 px-4 py-2 bg-white border border-[#E4DFD3] text-sm text-[#202A25] focus:outline-none focus:border-[#14532D]"
+              <Pagination
+                currentPage={safePage}
+                totalPages={totalPages}
+                totalItems={filteredNews.length}
+                onPageChange={setCurrentPage}
               />
             </div>
+          );
+        })()}
 
-            <div className="bg-white border border-[#E4DFD3] divide-y divide-[#E4DFD3]">
-              {announcements
-                .filter((a) => categoryFilter === 'all' || a.category.slug === categoryFilter)
-                .filter((a) => {
-                  const res = resolvePublishedTranslation(a, language);
-                  if (!res) return false;
-                  if (!queryText.trim()) return true;
-                  const q = queryText.toLowerCase();
-                  return (
-                    a.referenceNumber.toLowerCase().includes(q) ||
-                    res.translation.title.toLowerCase().includes(q)
-                  );
-                })
-                .map((notice) => {
+        {section === 'announcements' && (() => {
+          const filteredNotices = announcements
+            .filter((a) => categoryFilter === 'all' || a.category.slug === categoryFilter)
+            .filter((a) => {
+              const res = resolvePublishedTranslation(a, language);
+              if (!res) return false;
+              if (!queryText.trim()) return true;
+              const q = queryText.toLowerCase();
+              return (
+                a.referenceNumber.toLowerCase().includes(q) ||
+                res.translation.title.toLowerCase().includes(q)
+              );
+            });
+          const pageSize = 3;
+          const totalPages = Math.max(1, Math.ceil(filteredNotices.length / pageSize));
+          const safePage = Math.min(currentPage, totalPages);
+          const paginatedNotices = filteredNotices.slice(
+            (safePage - 1) * pageSize,
+            safePage * pageSize
+          );
+
+          const openNoticeDetail = (notice: AnnouncementItem) => {
+            const resolved = resolvePublishedTranslation(notice, language);
+            if (!resolved) return;
+            setDetailItem({
+              kicker: getLocalizedText(notice.category.name, language),
+              title: resolved.translation.title,
+              summary: resolved.translation.summary,
+              body: resolved.translation.body,
+              metadataLine: [formatDisplayDate(notice.announcementDate, language)],
+              referenceLabel: t.home.refPrefix,
+              referenceNumber: notice.referenceNumber,
+              resolvedLanguage: resolved.resolvedLanguage,
+              isFallback: resolved.isFallback,
+              attachments: notice.attachments,
+            });
+          };
+
+          return (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-1">
+                  {['all', 'academic-schemes', 'publication-grants', 'official-circulars'].map(
+                    (slug) => {
+                      const label =
+                        slug === 'all'
+                          ? t.directory.allFilter
+                          : announcements.find((a) => a.category.slug === slug)?.category.name[
+                              language
+                            ] ?? slug;
+                      return (
+                        <button
+                          key={slug}
+                          type="button"
+                          onClick={() => {
+                            setCategoryFilter(slug);
+                            setCurrentPage(1);
+                          }}
+                          className={`px-3.5 py-2 text-xs font-medium rounded-xs cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                            categoryFilter === slug
+                              ? 'bg-[#14532D] text-[#FAF8F3]'
+                              : 'bg-white border border-[#E4DFD3] text-[#202A25] hover:bg-[#F2EEE4]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+
+                <input
+                  type="search"
+                  dir="auto"
+                  value={queryText}
+                  onChange={(e) => {
+                    setQueryText(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder={t.directory.searchWithin}
+                  className="w-full sm:w-72 px-4 py-2 bg-white border border-[#E4DFD3] text-sm text-[#202A25] focus:outline-none focus:border-[#14532D]"
+                />
+              </div>
+
+              {/* Desktop RTL-Native Data Table */}
+              <div className="hidden md:block bg-white border border-[#E4DFD3] overflow-x-auto">
+                <table className="w-full border-collapse text-start">
+                  <thead>
+                    <tr className="bg-[#F2EEE4] border-b border-[#E4DFD3] text-xs font-semibold text-[#0B3B2E]">
+                      <th scope="col" className="py-3.5 ps-5 pe-4 whitespace-nowrap">
+                        {t.table.referenceNo}
+                      </th>
+                      <th scope="col" className="py-3.5 px-4">
+                        {t.table.subjectTitle}
+                      </th>
+                      <th scope="col" className="py-3.5 px-4 whitespace-nowrap">
+                        {t.table.category}
+                      </th>
+                      <th scope="col" className="py-3.5 px-4 whitespace-nowrap">
+                        {t.table.date}
+                      </th>
+                      <th scope="col" className="py-3.5 ps-4 pe-5 text-end whitespace-nowrap">
+                        {t.table.action}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E4DFD3] text-sm">
+                    {paginatedNotices.map((notice) => {
+                      const resolved = resolvePublishedTranslation(notice, language);
+                      if (!resolved) return null;
+                      return (
+                        <tr
+                          key={notice.id}
+                          className="hover:bg-[#FAF8F3]/75 transition-colors align-top"
+                        >
+                          <td className="py-4 ps-5 pe-4 text-xs text-[#52606D] whitespace-nowrap tabular-nums">
+                            <BiDiText dir="ltr">{notice.referenceNumber}</BiDiText>
+                          </td>
+                          <td className="py-4 px-4 space-y-1 max-w-md">
+                            <button
+                              type="button"
+                              onClick={() => openNoticeDetail(notice)}
+                              className="text-start font-semibold text-[#202A25] hover:text-[#14532D] transition-colors cursor-pointer"
+                            >
+                              {resolved.translation.title}
+                            </button>
+                            <p className="text-xs text-[#52606D] line-clamp-2">
+                              {resolved.translation.summary}
+                            </p>
+                          </td>
+                          <td className="py-4 px-4 text-xs text-[#8A6B38] font-medium whitespace-nowrap">
+                            {getLocalizedText(notice.category.name, language)}
+                          </td>
+                          <td className="py-4 px-4 text-xs text-[#52606D] whitespace-nowrap tabular-nums">
+                            <div>{formatDisplayDate(notice.announcementDate, language)}</div>
+                            {notice.expiryDate && (
+                              <div className="text-[11px] text-[#52606D]/80 mt-0.5">
+                                {t.home.expiresPrefix}{' '}
+                                {formatDisplayDate(notice.expiryDate, language)}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-4 ps-4 pe-5 text-end whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() => openNoticeDetail(notice)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#14532D] text-[#FAF8F3] text-xs font-medium hover:bg-[#0B3B2E] transition-colors cursor-pointer rounded-xs"
+                            >
+                              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{t.home.viewNotice}</span>
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Stacked Cards */}
+              <div className="md:hidden bg-white border border-[#E4DFD3] divide-y divide-[#E4DFD3]">
+                {paginatedNotices.map((notice) => {
                   const resolved = resolvePublishedTranslation(notice, language);
                   if (!resolved) return null;
                   return (
-                    <article
-                      key={notice.id}
-                      className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FAF8F3]/60 transition-colors"
-                    >
-                      <div className="space-y-1.5 max-w-3xl">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#52606D] tabular-nums">
-                          <span className="font-medium text-[#8A6B38]">
-                            {getLocalizedText(notice.category.name, language)}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <bdi dir="ltr">{notice.referenceNumber}</bdi>
-                          <span aria-hidden="true">·</span>
-                          <span>{formatDisplayDate(notice.announcementDate, language)}</span>
-                        </div>
-                        <h2 className="text-base sm:text-lg font-semibold text-[#202A25]">
-                          {resolved.translation.title}
-                        </h2>
-                        <p className="text-sm text-[#52606D]">{resolved.translation.summary}</p>
+                    <article key={notice.id} className="p-5 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#52606D] tabular-nums">
+                        <span className="font-medium text-[#8A6B38]">
+                          {getLocalizedText(notice.category.name, language)}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <BiDiText dir="ltr">{notice.referenceNumber}</BiDiText>
+                        <span aria-hidden="true">·</span>
+                        <span>{formatDisplayDate(notice.announcementDate, language)}</span>
                       </div>
+                      <h2 className="text-base font-semibold text-[#202A25]">
+                        {resolved.translation.title}
+                      </h2>
+                      <p className="text-sm text-[#52606D]">{resolved.translation.summary}</p>
                       <button
                         type="button"
-                        onClick={() =>
-                          setDetailItem({
-                            kicker: getLocalizedText(notice.category.name, language),
-                            title: resolved.translation.title,
-                            summary: resolved.translation.summary,
-                            body: resolved.translation.body,
-                            metadataLine: [formatDisplayDate(notice.announcementDate, language)],
-                            referenceNumber: `${t.home.refPrefix} ${notice.referenceNumber}`,
-                            resolvedLanguage: resolved.resolvedLanguage,
-                            isFallback: resolved.isFallback,
-                            attachments: notice.attachments,
-                          })
-                        }
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14532D] text-[#FAF8F3] text-xs font-medium hover:bg-[#0B3B2E] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-xs self-start md:self-center"
+                        onClick={() => openNoticeDetail(notice)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14532D] text-[#FAF8F3] text-xs font-medium hover:bg-[#0B3B2E] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-xs"
                       >
                         <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t.home.viewNotice}</span>
@@ -505,9 +625,17 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                     </article>
                   );
                 })}
+              </div>
+
+              <Pagination
+                currentPage={safePage}
+                totalPages={totalPages}
+                totalItems={filteredNotices.length}
+                onPageChange={setCurrentPage}
+              />
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {section === 'events' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -726,13 +854,15 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                 </div>
                 <div className="p-4">
                   <dt className="text-xs text-[#8A6B38] font-medium">{t.directory.phoneLabel}</dt>
-                  <dd className="mt-1 text-[#202A25] latin-script tabular-nums">
-                    {settings.phonePlaceholder}
+                  <dd className="mt-1 text-[#202A25] tabular-nums">
+                    <BiDiText dir="ltr">{settings.phonePlaceholder}</BiDiText>
                   </dd>
                 </div>
                 <div className="p-4">
                   <dt className="text-xs text-[#8A6B38] font-medium">{t.directory.emailLabel}</dt>
-                  <dd className="mt-1 text-[#202A25] latin-script">{settings.emailPlaceholder}</dd>
+                  <dd className="mt-1 text-[#202A25]">
+                    <BiDiText dir="ltr">{settings.emailPlaceholder}</BiDiText>
+                  </dd>
                 </div>
                 <div className="p-4">
                   <dt className="text-xs text-[#8A6B38] font-medium">{t.directory.hoursLabel}</dt>
@@ -770,6 +900,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                       </label>
                       <input
                         id="contact-name"
+                        dir="auto"
                         required
                         value={contactForm.name}
                         onChange={(e) => setContactForm((p) => ({ ...p, name: e.target.value }))}
@@ -783,10 +914,11 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                       <input
                         id="contact-email"
                         type="email"
+                        dir="ltr"
                         required
                         value={contactForm.email}
                         onChange={(e) => setContactForm((p) => ({ ...p, email: e.target.value }))}
-                        className="w-full px-3.5 py-2.5 bg-[#FAF8F3] border border-[#E4DFD3] text-sm focus:outline-none focus:border-[#14532D]"
+                        className="w-full px-3.5 py-2.5 bg-[#FAF8F3] border border-[#E4DFD3] text-sm latin-script focus:outline-none focus:border-[#14532D]"
                       />
                     </div>
                   </div>
@@ -796,6 +928,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                     </label>
                     <input
                       id="contact-subject"
+                      dir="auto"
                       required
                       value={contactForm.subject}
                       onChange={(e) => setContactForm((p) => ({ ...p, subject: e.target.value }))}
@@ -808,6 +941,7 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
                     </label>
                     <textarea
                       id="contact-message"
+                      dir="auto"
                       rows={5}
                       required
                       value={contactForm.message}
@@ -833,16 +967,12 @@ export function SectionDirectoryPage({ section }: SectionDirectoryPageProps) {
             <p className="text-sm text-[#52606D] leading-relaxed">{t.directory.cmsPhaseNotice}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-[#202A25]">
               <div className="p-4 bg-[#FAF8F3] border border-[#E4DFD3] space-y-1">
-                <p className="font-semibold text-[#14532D]">Phase 3 Planned Modules</p>
-                <p className="text-[#52606D]">
-                  Admin Dashboard, Bilingual Rich Text Editor (EN/UR), Pages, News, Announcements, Events & Publications CRUD.
-                </p>
+                <p className="font-semibold text-[#14532D]">{t.directory.cmsPhase3Title}</p>
+                <p className="text-[#52606D]">{t.directory.cmsPhase3Desc}</p>
               </div>
               <div className="p-4 bg-[#FAF8F3] border border-[#E4DFD3] space-y-1">
-                <p className="font-semibold text-[#14532D]">Phase 4 Planned Modules</p>
-                <p className="text-[#52606D]">
-                  Editorial Workflow (Draft → Review → Publish), Media Library Picker, Dynamic Menu Builder & Role-Based UI.
-                </p>
+                <p className="font-semibold text-[#14532D]">{t.directory.cmsPhase4Title}</p>
+                <p className="text-[#52606D]">{t.directory.cmsPhase4Desc}</p>
               </div>
             </div>
             <Link

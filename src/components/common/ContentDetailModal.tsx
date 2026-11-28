@@ -17,6 +17,7 @@ export interface DetailModalPayload {
   isFallback: boolean;
   venue?: string;
   schedule?: string;
+  referenceLabel?: string;
   referenceNumber?: string;
   coupletUrdu?: string[];
   coupletEnglish?: string[];
@@ -88,13 +89,14 @@ export function ContentDetailModal({ item, onClose }: ContentDetailModalProps) {
             </div>
           )}
 
-          <div
-            className={`space-y-3 ${contentIsUrdu ? 'urdu-script text-start' : 'latin-script text-start'}`}
-            dir={contentIsUrdu ? 'rtl' : 'ltr'}
-          >
+          <div className="space-y-3">
             <h2
               id="detail-modal-title"
-              className="text-2xl sm:text-3xl font-semibold text-[#202A25]"
+              dir={contentIsUrdu ? 'rtl' : 'ltr'}
+              lang={item.resolvedLanguage}
+              className={`text-2xl sm:text-3xl font-semibold text-[#202A25] text-start ${
+                contentIsUrdu ? 'urdu-script' : 'latin-script'
+              }`}
             >
               {item.title}
             </h2>
@@ -107,9 +109,12 @@ export function ContentDetailModal({ item, onClose }: ContentDetailModalProps) {
                 </span>
               ))}
               {item.referenceNumber && (
-                <span className="inline-flex items-center gap-2.5">
+                <span className="inline-flex items-center gap-2">
                   <span aria-hidden="true">·</span>
-                  <bdi dir="ltr">{item.referenceNumber}</bdi>
+                  {item.referenceLabel && <span>{item.referenceLabel}</span>}
+                  <bdi dir="ltr" className="latin-script">
+                    {item.referenceNumber}
+                  </bdi>
                 </span>
               )}
             </div>
@@ -196,8 +201,10 @@ export function ContentDetailModal({ item, onClose }: ContentDetailModalProps) {
                         <p className="text-sm font-medium text-[#202A25]">
                           {getLocalizedText(att.label, language)}
                         </p>
-                        <p className="text-xs text-[#52606D] latin-script tabular-nums truncate">
-                          {att.fileName} · {att.fileSizeLabel}
+                        <p className="text-xs text-[#52606D] tabular-nums truncate">
+                          <bdi dir="ltr" className="latin-script">
+                            {att.fileName} · {att.fileSizeLabel}
+                          </bdi>
                         </p>
                       </div>
                     </div>

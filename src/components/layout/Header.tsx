@@ -58,16 +58,16 @@ export function Header({ navigation, onOpenSearch }: HeaderProps) {
 
       {/* Primary Three-Zone Navigation Header (sticky, 64px height) */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-[#E4DFD3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <Link
             to="/"
-            className="inline-flex items-center gap-3 text-[#0B3B2E] whitespace-nowrap shrink-0 group"
+            className="inline-flex items-center gap-2.5 sm:gap-3 text-[#0B3B2E] min-w-0 lg:shrink-0 group"
           >
             <AcademyEmblem className="h-9 w-9 shrink-0" />
             <span
-              className={`font-display font-semibold tracking-tight text-[#0B3B2E] group-hover:text-[#14532D] transition-colors whitespace-nowrap ${
-                language === 'ur' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'
+              className={`font-display font-semibold tracking-tight text-[#0B3B2E] group-hover:text-[#14532D] transition-colors truncate sm:overflow-visible sm:whitespace-nowrap ${
+                language === 'ur' ? 'text-base sm:text-xl' : 'text-sm sm:text-lg'
               }`}
             >
               {t.brand.name}
@@ -76,7 +76,7 @@ export function Header({ navigation, onOpenSearch }: HeaderProps) {
 
           {/* Zone 2: Concise Single-Line Navigation Links */}
           <nav
-            aria-label="Primary Navigation"
+            aria-label={t.nav.primaryNavLabel}
             className="hidden lg:flex items-center gap-6 xl:gap-7"
           >
             {primaryLinks.map((item) => (
@@ -127,7 +127,7 @@ export function Header({ navigation, onOpenSearch }: HeaderProps) {
             id="mobile-navigation-drawer"
             className="lg:hidden border-t border-[#E4DFD3] bg-[#FAF8F3]"
           >
-            <nav aria-label="Mobile Navigation" className="max-w-7xl mx-auto px-4 py-4 space-y-1">
+            <nav aria-label={t.nav.mobileNavLabel} className="max-w-7xl mx-auto px-4 py-4 space-y-1">
               <NavLink
                 to="/"
                 end

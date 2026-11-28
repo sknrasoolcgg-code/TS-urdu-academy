@@ -117,11 +117,19 @@ export function Footer({ settings }: FooterProps) {
               </div>
               <div>
                 <dt className="text-xs text-[#C5A46D]/90">{t.directory.phoneLabel}</dt>
-                <dd className="mt-0.5 latin-script tabular-nums">{settings.phonePlaceholder}</dd>
+                <dd className="mt-0.5 tabular-nums">
+                  <bdi dir="ltr" className="latin-script">
+                    {settings.phonePlaceholder}
+                  </bdi>
+                </dd>
               </div>
               <div>
                 <dt className="text-xs text-[#C5A46D]/90">{t.directory.emailLabel}</dt>
-                <dd className="mt-0.5 latin-script break-all">{settings.emailPlaceholder}</dd>
+                <dd className="mt-0.5 break-all">
+                  <bdi dir="ltr" className="latin-script">
+                    {settings.emailPlaceholder}
+                  </bdi>
+                </dd>
               </div>
             </dl>
           </div>
@@ -129,7 +137,12 @@ export function Footer({ settings }: FooterProps) {
 
         {/* Bottom Legal & Accessibility Bar */}
         <div className="mt-12 pt-6 border-t border-[#FAF8F3]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF8F3]/70">
-          <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
+          <p>
+            <bdi dir="ltr" className="tabular-nums">
+              © {new Date().getFullYear()}
+            </bdi>{' '}
+            {t.footer.copyright}
+          </p>
           <p className="max-w-md sm:text-end">{t.footer.accessibilityNote}</p>
         </div>
       </div>

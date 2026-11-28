@@ -92,6 +92,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           <input
             ref={inputRef}
             type="search"
+            dir="auto"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search.placeholder}
@@ -190,16 +191,21 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       {item.referenceNumber && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <bdi dir="ltr" className="text-[#52606D]">
+                          <bdi dir="ltr" className="text-[#52606D] latin-script">
                             {item.referenceNumber}
                           </bdi>
                         </>
                       )}
                     </div>
-                    <p className="text-sm sm:text-base font-medium text-[#202A25] group-hover:text-[#14532D] transition-colors">
+                    <p
+                      dir="auto"
+                      className="text-sm sm:text-base font-medium text-[#202A25] group-hover:text-[#14532D] transition-colors"
+                    >
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#52606D] line-clamp-2">{item.summary}</p>
+                    <p dir="auto" className="text-xs text-[#52606D] line-clamp-2">
+                      {item.summary}
+                    </p>
                   </div>
                   <ArrowRight
                     className="h-4 w-4 text-[#52606D] group-hover:text-[#14532D] mt-1 shrink-0 rtl:rotate-180"

@@ -64,8 +64,10 @@ export function BookCoverArt({ publication }: BookCoverArtProps) {
 
           <div className="pt-3 border-t border-[#C5A46D]/30 space-y-1">
             <p className="text-xs text-[#FAF8F3]/80 line-clamp-2">{author}</p>
-            <p className="text-[11px] text-[#C5A46D]/90 latin-script tabular-nums">
-              {publication.isbnOrCatalogNo}
+            <p className="text-[11px] text-[#C5A46D]/90 tabular-nums">
+              <bdi dir="ltr" className="latin-script">
+                {publication.isbnOrCatalogNo}
+              </bdi>
             </p>
           </div>
         </div>

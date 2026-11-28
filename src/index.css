@@ -22,10 +22,20 @@
     font-family: var(--font-sans-body);
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
+    text-rendering: optimizeLegibility;
   }
 
+  /* Urdu Nastaliq shaping, ligature preservation, and comfortable RTL cadence */
   html[lang="ur"] {
     font-family: var(--font-urdu);
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "mark" 1, "mkmk" 1;
+    font-kerning: normal;
+    word-spacing: 0.06em;
+  }
+
+  /* Prevent tracking utilities from breaking connected cursive Urdu ligatures */
+  html[lang="ur"] :not(.latin-script) {
+    letter-spacing: 0 !important;
   }
 
   h1, h2, h3, .font-display {
@@ -39,19 +49,41 @@
   html[lang="ur"] .font-display {
     font-family: var(--font-urdu);
     line-height: 2.05;
-    letter-spacing: 0;
+    overflow-wrap: break-word;
   }
 
   html[lang="ur"] p,
   html[lang="ur"] li,
   html[lang="ur"] dd,
-  html[lang="ur"] td {
+  html[lang="ur"] dt,
+  html[lang="ur"] td,
+  html[lang="ur"] th,
+  html[lang="ur"] blockquote {
     line-height: 2.2;
+    overflow-wrap: break-word;
   }
 
   html[lang="ur"] nav a,
-  html[lang="ur"] button {
-    line-height: 1.9;
+  html[lang="ur"] button,
+  html[lang="ur"] label,
+  html[lang="ur"] input,
+  html[lang="ur"] textarea,
+  html[lang="ur"] select {
+    line-height: 1.95;
+  }
+
+  /* Logical default alignment for tables and form controls */
+  table,
+  th,
+  td,
+  caption {
+    text-align: start;
+  }
+
+  input,
+  textarea,
+  select {
+    text-align: start;
   }
 
   :focus-visible {
@@ -60,18 +92,29 @@
   }
 }
 
-/* Dedicated utility for inline Urdu text inside English mode (and vice versa) */
+/* Dedicated mixed-script BiDi isolation utilities */
 .urdu-script {
   font-family: var(--font-urdu);
   direction: rtl;
   unicode-bidi: isolate;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "mark" 1, "mkmk" 1;
+  letter-spacing: 0 !important;
   line-height: 2.25;
+  word-spacing: 0.06em;
 }
 
 .latin-script {
   font-family: var(--font-sans-body);
   direction: ltr;
   unicode-bidi: isolate;
+}
+
+.bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+.bidi-plaintext {
+  unicode-bidi: plaintext;
 }
 
 .tabular-nums {

@@ -7,6 +7,7 @@ export interface PortalTranslations {
     dualName: string;
     affiliation: string;
     skipToContent: string;
+    parallelInscription: string;
   };
   nav: {
     home: string;
@@ -23,6 +24,8 @@ export interface PortalTranslations {
     cmsPortal: string;
     menuToggle: string;
     closeMenu: string;
+    primaryNavLabel: string;
+    mobileNavLabel: string;
   };
   language: {
     switchLabel: string;
@@ -79,6 +82,22 @@ export interface PortalTranslations {
     minRead: string;
     photosCount: string;
   };
+  table: {
+    referenceNo: string;
+    subjectTitle: string;
+    category: string;
+    date: string;
+    expiry: string;
+    action: string;
+  };
+  pagination: {
+    navLabel: string;
+    previous: string;
+    next: string;
+    pageLabel: string;
+    ofLabel: string;
+    showingLabel: string;
+  };
   search: {
     placeholder: string;
     buttonLabel: string;
@@ -112,10 +131,17 @@ export interface PortalTranslations {
     backToHome: string;
     aboutHeading: string;
     aboutIntroTitle: string;
+    aboutIntroBody: string;
     visionTitle: string;
+    visionBody: string;
     missionTitle: string;
+    missionBody: string;
     objectivesTitle: string;
     administrationTitle: string;
+    adminChairRole: string;
+    adminDirectorRole: string;
+    adminCommitteeRole: string;
+    configurableInCms: string;
     placeholderNotice: string;
     contactHeading: string;
     contactSubtitle: string;
@@ -135,6 +161,10 @@ export interface PortalTranslations {
     cmsHeading: string;
     cmsSubtitle: string;
     cmsPhaseNotice: string;
+    cmsPhase3Title: string;
+    cmsPhase3Desc: string;
+    cmsPhase4Title: string;
+    cmsPhase4Desc: string;
     cmsReturnPublic: string;
   };
   footer: {
@@ -162,6 +192,7 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       dualName: 'Telangana State Urdu Academy · تلنگانہ اسٹیٹ اردو اکیڈمی',
       affiliation: 'Cultural & Literary Institution · Government of Telangana',
       skipToContent: 'Skip to main content',
+      parallelInscription: 'تلنگانہ اسٹیٹ اردو اکیڈمی — زبان، ادب اور دکنی تہذیب کا امین',
     },
     nav: {
       home: 'Home',
@@ -178,6 +209,8 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       cmsPortal: 'CMS Portal',
       menuToggle: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
+      primaryNavLabel: 'Primary Navigation',
+      mobileNavLabel: 'Mobile Navigation',
     },
     language: {
       switchLabel: 'Select Portal Language',
@@ -234,6 +267,22 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       minRead: 'min read',
       photosCount: 'photographs',
     },
+    table: {
+      referenceNo: 'Reference No.',
+      subjectTitle: 'Notice Title & Summary',
+      category: 'Category',
+      date: 'Issued',
+      expiry: 'Valid Until',
+      action: 'Document',
+    },
+    pagination: {
+      navLabel: 'Pagination',
+      previous: 'Previous',
+      next: 'Next',
+      pageLabel: 'Page',
+      ofLabel: 'of',
+      showingLabel: 'entries',
+    },
     search: {
       placeholder: 'Search news, notices, publications, events, or Urdu literature...',
       buttonLabel: 'Search',
@@ -267,10 +316,20 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       backToHome: 'Back to Homepage',
       aboutHeading: 'About Telangana State Urdu Academy',
       aboutIntroTitle: 'Institutional Overview',
+      aboutIntroBody:
+        'Telangana State Urdu Academy serves as an institutional platform dedicated to the preservation, study, publication, and public promotion of Urdu language, classical and contemporary literature, and Deccani cultural heritage across Telangana.',
       visionTitle: 'Vision',
+      visionBody:
+        'To nurture a vibrant, accessible, and enduring ecosystem for Urdu letters, research, and bilingual scholarship for future generations.',
       missionTitle: 'Mission',
+      missionBody:
+        'To support writers, libraries, educators, and cultural forums through transparent academic schemes, quality publications, and modern digital outreach.',
       objectivesTitle: 'Core Objectives',
       administrationTitle: 'Administration & Governance',
+      adminChairRole: 'Chairperson',
+      adminDirectorRole: 'Director / Secretary',
+      adminCommitteeRole: 'Editorial & Research Committee',
+      configurableInCms: '[Configurable in CMS]',
       placeholderNotice: 'Configurable institutional placeholder — official names, historical dates, and office-bearer details are managed through the Academy CMS.',
       contactHeading: 'Contact the Academy',
       contactSubtitle: 'Reach out for inquiries regarding Urdu publications, academic schemes, library services, and literary events.',
@@ -290,6 +349,12 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       cmsHeading: 'Academy Content Management System',
       cmsSubtitle: 'Bilingual editorial administration platform architecture (Spring Boot REST API ready).',
       cmsPhaseNotice: 'Phase 1 establishes the Public Portal, Bilingual RTL/LTR Engine, and API-ready Service Contracts. Full CMS editorial modules, rich text editor, approval workflow, media library, and role-based dashboards are scheduled for Phases 3 and 4.',
+      cmsPhase3Title: 'Phase 3 Planned Modules',
+      cmsPhase3Desc:
+        'Admin Dashboard, Bilingual Rich Text Editor (EN/UR), Pages, News, Announcements, Events & Publications CRUD.',
+      cmsPhase4Title: 'Phase 4 Planned Modules',
+      cmsPhase4Desc:
+        'Editorial Workflow (Draft → Review → Publish), Media Library Picker, Dynamic Menu Builder & Role-Based UI.',
       cmsReturnPublic: 'Return to Public Portal',
     },
     footer: {
@@ -315,6 +380,7 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       dualName: 'تلنگانہ اسٹیٹ اردو اکیڈمی · Telangana State Urdu Academy',
       affiliation: 'ادبی و ثقافتی ادارہ · حکومتِ تلنگانہ',
       skipToContent: 'براہِ راست اصل مواد پر جائیں',
+      parallelInscription: 'Telangana State Urdu Academy — Preserving Urdu Letters & Deccani Heritage',
     },
     nav: {
       home: 'صفحہ اول',
@@ -331,6 +397,8 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       cmsPortal: 'سی ایم ایس پورٹل',
       menuToggle: 'نیویگیشن مینو کھولیں',
       closeMenu: 'مینو بند کریں',
+      primaryNavLabel: 'بنیادی نیویگیشن',
+      mobileNavLabel: 'موبائل نیویگیشن',
     },
     language: {
       switchLabel: 'پورٹل کی زبان منتخب کریں',
@@ -387,6 +455,22 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       minRead: 'منٹ مطالعہ',
       photosCount: 'تصاویر',
     },
+    table: {
+      referenceNo: 'حوالہ نمبر',
+      subjectTitle: 'اعلان کا عنوان اور خلاصہ',
+      category: 'زمرہ',
+      date: 'تاریخِ اجرا',
+      expiry: 'آخری تاریخ',
+      action: 'دستاویز',
+    },
+    pagination: {
+      navLabel: 'صفحہ بندی',
+      previous: 'پچھلا',
+      next: 'اگلا',
+      pageLabel: 'صفحہ',
+      ofLabel: 'از',
+      showingLabel: 'اندراجات',
+    },
     search: {
       placeholder: 'خبریں، اعلانات، مطبوعات، تقریبات یا اردو ادب تلاش کریں...',
       buttonLabel: 'تلاش کریں',
@@ -420,10 +504,20 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       backToHome: 'صفحہ اول پر واپس جائیں',
       aboutHeading: 'تلنگانہ اسٹیٹ اردو اکیڈمی کا تعارف',
       aboutIntroTitle: 'ادارہ جاتی تعارف',
+      aboutIntroBody:
+        'تلنگانہ اسٹیٹ اردو اکیڈمی تلنگانہ بھر میں اردو زبان، کلاسیکی و معاصر ادب اور دکنی تہذیبی ورثے کے تحفظ، مطالعے، اشاعت اور عوامی فروغ کے لیے وقف ایک ریاستی ادبی و ثقافتی ادارہ ہے۔',
       visionTitle: 'نصب العین',
+      visionBody:
+        'آنے والی نسلوں کے لیے اردو ادب، تحقیق اور دو لسانی علمی مکالمے کا ایک پائیدار اور ہمہ گیر ماحول استوار کرنا۔',
       missionTitle: 'مشن',
+      missionBody:
+        'شفاف تعلیمی اسکیموں، معیاری مطبوعات اور جدید ڈیجیٹل ذرائع کے توسط سے مصنفین، کتب خانوں، اساتذہ اور ادبی انجمنوں کی سرپرستی کرنا۔',
       objectivesTitle: 'بنیادی مقاصد',
       administrationTitle: 'انتظامیہ اور نظم و نسق',
+      adminChairRole: 'صدر / چیئرپرسن',
+      adminDirectorRole: 'ڈائریکٹر / سکریٹری',
+      adminCommitteeRole: 'مجلسِ ادارت و تحقیق',
+      configurableInCms: '[سی ایم ایس سے قابلِ اندراج]',
       placeholderNotice: 'قابلِ ترمیم ادارہ جاتی مقام: عہدیداران کے نام، سرکاری تاریخیں اور تفصیلات سی ایم ایس کے ذریعے منظم کی جاتی ہیں۔',
       contactHeading: 'اکیڈمی سے رابطہ کریں',
       contactSubtitle: 'اردو مطبوعات، تعلیمی اسکیموں، کتب خانہ کی خدمات اور ادبی تقریبات سے متعلق استفسارات کے لیے رابطہ کریں۔',
@@ -443,6 +537,12 @@ export const translations: Record<LanguageCode, PortalTranslations> = {
       cmsHeading: 'اکیڈمی کنٹینٹ مینجمنٹ سسٹم',
       cmsSubtitle: 'دو لسانی ادارتی انتظام کا ڈھانچہ (اسپرنگ بوٹ اے پی آئی کے لیے تیار)۔',
       cmsPhaseNotice: 'پہلے مرحلے میں عوامی پورٹل، دو لسانی آر ٹی ایل / ایل ٹی آر نظام اور اے پی آئی سروس ڈھانچہ قائم کیا گیا ہے۔ مکمل سی ایم ایس ماڈیولز، رچ ٹیکسٹ ایڈیٹر، منظوری کا نظام اور کردار پر مبنی ڈیش بورڈ تیسرے اور چوتھے مرحلے میں شامل کیے جائیں گے۔',
+      cmsPhase3Title: 'تیسرے مرحلے کے مجوزہ ماڈیولز',
+      cmsPhase3Desc:
+        'ایڈمن ڈیش بورڈ، دو لسانی رچ ٹیکسٹ ایڈیٹر (انگریزی اور اردو)، صفحات، خبریں، اعلانات، تقریبات اور مطبوعات کا انتظام۔',
+      cmsPhase4Title: 'چوتھے مرحلے کے مجوزہ ماڈیولز',
+      cmsPhase4Desc:
+        'ادارتی ورک فلو (مسودہ ← جائزہ ← اشاعت)، میڈیا لائبریری، ڈائنامک مینو مینیجر اور کردار پر مبنی رسائی۔',
       cmsReturnPublic: 'عوامی پورٹل پر واپس جائیں',
     },
     footer: {

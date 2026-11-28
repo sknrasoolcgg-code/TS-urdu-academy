@@ -21,6 +21,18 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          var stored = window.localStorage.getItem('tsua_portal_language');
+          var lang = urlLang === 'ur' || urlLang === 'en' ? urlLang : stored === 'ur' ? 'ur' : 'en';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#FAF8F3] text-[#202A25] antialiased selection:bg-[#14532D] selection:text-[#FAF8F3]">
     <div id="root"></div>
