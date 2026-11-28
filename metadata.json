@@ -1,0 +1,6 @@
+{
+  "name": "Telangana State Urdu Academy",
+  "description": "Bilingual English and Urdu digital portal and Content Management System foundation for Telangana State Urdu Academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

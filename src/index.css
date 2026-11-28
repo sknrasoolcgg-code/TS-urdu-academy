@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #14532D;
+  --color-emerald-dark: #0B3B2E;
+  --color-ivory: #FAF8F3;
+  --color-ivory-muted: #F2EEE4;
+  --color-charcoal: #202A25;
+  --color-slate-muted: #52606D;
+  --color-gold-antique: #C5A46D;
+  --color-gold-bronze: #8A6B38;
+  --color-hairline: #E4DFD3;
+
+  --font-serif-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-body);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  html[lang="ur"] {
+    font-family: var(--font-urdu);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif-display);
+    text-wrap: balance;
+  }
+
+  html[lang="ur"] h1,
+  html[lang="ur"] h2,
+  html[lang="ur"] h3,
+  html[lang="ur"] .font-display {
+    font-family: var(--font-urdu);
+    line-height: 2.05;
+    letter-spacing: 0;
+  }
+
+  html[lang="ur"] p,
+  html[lang="ur"] li,
+  html[lang="ur"] dd,
+  html[lang="ur"] td {
+    line-height: 2.2;
+  }
+
+  html[lang="ur"] nav a,
+  html[lang="ur"] button {
+    line-height: 1.9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #14532D;
+    outline-offset: 2px;
+  }
+}
+
+/* Dedicated utility for inline Urdu text inside English mode (and vice versa) */
+.urdu-script {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.25;
+}
+
+.latin-script {
+  font-family: var(--font-sans-body);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
