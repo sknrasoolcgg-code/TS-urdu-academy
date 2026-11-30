@@ -103,4 +103,74 @@ export const PORTAL_MEDIA: Record<string, MediaAsset> = {
     height: 900,
     uploadedAt: '2026-11-10',
   },
+  courtyardColonnade: {
+    id: 'media-courtyard-colonnade',
+    url: '/src/assets/images/hero_deccan_heritage_1795845018926.jpg',
+    mimeType: 'image/jpeg',
+    fileName: 'deccan_cultural_colonnade_wide.jpg',
+    alt: {
+      en: 'Sunlit Deccani limestone archways framing a calm institutional courtyard',
+      ur: 'دھوپ میں روشن دکنی محرابیں اور پرسکون ادارہ جاتی صحن',
+    },
+    caption: {
+      en: 'Heritage courtyard gallery space prepared for literary gatherings.',
+      ur: 'ادبی نشستوں کے لیے آراستہ تہذیبی صحن۔',
+    },
+    width: 1600,
+    height: 900,
+    uploadedAt: '2026-11-16',
+  },
+  keynoteAddress: {
+    id: 'media-keynote-address',
+    url: '/src/assets/images/news_literary_seminar_1795845018794.jpg',
+    mimeType: 'image/jpeg',
+    fileName: 'keynote_colloquium_session.jpg',
+    alt: {
+      en: 'Academic symposium hall during a bilingual research presentation',
+      ur: 'دو لسانی تحقیقی مقالے کی پیشکش کے دوران علمی سیمینار ہال',
+    },
+    caption: {
+      en: 'Keynote session at the annual Urdu research symposium.',
+      ur: 'سالانہ اردو تحقیقی سیمینار کا کلیدی اجلاس۔',
+    },
+    width: 1200,
+    height: 900,
+    uploadedAt: '2026-11-18',
+  },
+  calligraphyDetail: {
+    id: 'media-calligraphy-detail',
+    url: '/src/assets/images/pub_calligraphy_manuscript_1795845019113.jpg',
+    mimeType: 'image/jpeg',
+    fileName: 'nastaliq_bookbinding_exhibit.jpg',
+    alt: {
+      en: 'Close-up of linen-bound literary volume with reed qalam and brass inkpot',
+      ur: 'مجلد ادبی کتاب، سرکنڈے کے قلم اور پیتل کی دوات کا قریبی منظر',
+    },
+    caption: {
+      en: 'Exhibition table featuring traditional Nastaliq writing instruments and bound volumes.',
+      ur: 'نمائش میں رکھے گئے خطاطی کے روایتی اوزار اور مجلد مطبوعات۔',
+    },
+    width: 900,
+    height: 1200,
+    uploadedAt: '2026-11-19',
+  },
+  mushairaLanterns: {
+    id: 'media-mushaira-lanterns',
+    url: '/src/assets/images/event_mushaira_stage_1795845019956.jpg',
+    mimeType: 'image/jpeg',
+    fileName: 'mushaira_evening_audience.jpg',
+    alt: {
+      en: 'Warmly illuminated evening mushaira courtyard with seated poetry enthusiasts',
+      ur: 'روشنیوں سے سجا شامِ مشاعرہ کا صحن اور شعر و ادب کے شائقین',
+    },
+    caption: {
+      en: 'Poetry recitals during the heritage evening mushaira.',
+      ur: 'شامِ سخن کے دوران شعرا کا کلام۔',
+    },
+    width: 1200,
+    height: 900,
+    uploadedAt: '2026-11-21',
+  },
 };
+
+export const MOCK_MEDIA_LIBRARY: MediaAsset[] = Object.values(PORTAL_MEDIA);

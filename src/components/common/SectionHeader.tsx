@@ -7,6 +7,7 @@ interface SectionHeaderProps {
   actionLabel?: string;
   actionTo?: string;
   variant?: 'light' | 'dark';
+  headingId?: string;
 }
 
 export function SectionHeader({
@@ -15,6 +16,7 @@ export function SectionHeader({
   actionLabel,
   actionTo,
   variant = 'light',
+  headingId,
 }: SectionHeaderProps) {
   const isDark = variant === 'dark';
 
@@ -35,6 +37,7 @@ export function SectionHeader({
           </p>
         )}
         <h2
+          id={headingId}
           className={`text-2xl sm:text-3xl font-semibold ${
             isDark ? 'text-[#FAF8F3]' : 'text-[#202A25]'
           }`}

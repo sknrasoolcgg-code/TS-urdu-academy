@@ -1,4 +1,4 @@
-import type { ContentTranslation, LanguageCode, LocalizedText } from './language';
+import type { ContentStatus, ContentTranslation, LanguageCode, LocalizedText } from './language';
 
 export interface Category {
   id: string;
@@ -46,7 +46,26 @@ export interface NewsItem extends MultilingualEntity {
   publishedDate: string;
   readTimeMinutes: number;
   authorLabel: LocalizedText;
+  primaryLanguage: LanguageCode;
+  status: ContentStatus;
+  relatedNewsIds: string[];
   attachments?: AttachmentDocument[];
+}
+
+export interface NewsQueryParams {
+  page?: number;
+  pageSize?: number;
+  categorySlug?: string;
+  search?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  language?: LanguageCode | 'all';
+  featuredOnly?: boolean;
+}
+
+export interface NewsDetailPayload {
+  article: NewsItem;
+  relatedNews: NewsItem[];
 }
 
 export interface AnnouncementItem extends MultilingualEntity {
@@ -54,7 +73,25 @@ export interface AnnouncementItem extends MultilingualEntity {
   announcementDate: string;
   expiryDate?: string;
   isPinned: boolean;
+  status: ContentStatus;
+  issuingOffice: LocalizedText;
   attachments: AttachmentDocument[];
+}
+
+export interface AnnouncementQueryParams {
+  page?: number;
+  pageSize?: number;
+  categorySlug?: string;
+  search?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  validity?: 'all' | 'active' | 'expired';
+  language?: LanguageCode | 'all';
+}
+
+export interface AnnouncementDetailPayload {
+  announcement: AnnouncementItem;
+  relatedAnnouncements: AnnouncementItem[];
 }
 
 export interface EventItem extends MultilingualEntity {
@@ -62,26 +99,111 @@ export interface EventItem extends MultilingualEntity {
   eventTime: LocalizedText;
   venue: LocalizedText;
   isUpcoming: boolean;
+  isFeatured: boolean;
+  primaryLanguage: LanguageCode;
+  status: ContentStatus;
+  poster?: MediaAsset;
+  gallery: MediaAsset[];
+  relatedEventIds: string[];
   registrationNote?: LocalizedText;
 }
+
+export interface EventQueryParams {
+  page?: number;
+  pageSize?: number;
+  categorySlug?: string;
+  search?: string;
+  timeframe?: 'all' | 'upcoming' | 'past';
+  dateFrom?: string;
+  dateTo?: string;
+  language?: LanguageCode | 'all';
+}
+
+export interface EventDetailPayload {
+  event: EventItem;
+  relatedEvents: EventItem[];
+}
+
+export type PublicationLanguageCode = 'ur' | 'en' | 'bilingual' | 'trilingual';
 
 export interface PublicationItem extends MultilingualEntity {
   author: LocalizedText;
   publisher: LocalizedText;
   publicationYear: number;
   bookLanguage: LocalizedText;
+  bookLanguageCode: PublicationLanguageCode;
   isbnOrCatalogNo: string;
   pagesCount: number;
   coverTone: 'emerald' | 'dark-green' | 'charcoal' | 'bronze';
+  status: ContentStatus;
+  isFeatured: boolean;
+  primaryLanguage: LanguageCode;
+  editionLabel?: LocalizedText;
+  pdfAuthorizationNote?: LocalizedText;
   pdfAttachment?: AttachmentDocument;
+  relatedPublicationIds: string[];
 }
+
+export interface PublicationQueryParams {
+  page?: number;
+  pageSize?: number;
+  categorySlug?: string;
+  search?: string;
+  bookLanguage?: 'all' | PublicationLanguageCode;
+  publicationYear?: number | 'all';
+  editionLanguage?: LanguageCode | 'all';
+  pdfOnly?: boolean;
+}
+
+export interface PublicationDetailPayload {
+  publication: PublicationItem;
+  relatedPublications: PublicationItem[];
+}
+
+export type LiterarySectionType =
+  | 'poetry'
+  | 'articles'
+  | 'writers'
+  | 'poets'
+  | 'personalities'
+  | 'essays'
+  | 'resources';
 
 export interface LiteraryPiece extends MultilingualEntity {
   genre: 'poetry' | 'essay' | 'personality';
+  section: LiterarySectionType;
+  status: ContentStatus;
+  isFeatured: boolean;
+  primaryLanguage: LanguageCode;
+  urduFirst?: boolean;
+  publishedDate: string;
+  readTimeMinutes: number;
   writerName: LocalizedText;
+  authorRole?: LocalizedText;
+  authorBio?: LocalizedText;
   eraOrContext: LocalizedText;
+  literaryForm?: LocalizedText;
   featuredCoupletUrdu?: string[];
   featuredCoupletEnglish?: string[];
+  verseStanzasUrdu?: string[][];
+  verseStanzasEnglish?: string[][];
+  resourceHighlights?: LocalizedText[];
+  relatedPieceIds: string[];
+}
+
+export interface LiteratureQueryParams {
+  page?: number;
+  pageSize?: number;
+  section?: 'all' | LiterarySectionType;
+  categorySlug?: string;
+  search?: string;
+  language?: LanguageCode | 'all';
+  featuredOnly?: boolean;
+}
+
+export interface LiteratureDetailPayload {
+  piece: LiteraryPiece;
+  relatedPieces: LiteraryPiece[];
 }
 
 export interface AwardItem {
@@ -190,3 +312,78 @@ export interface PaginatedResponse<T> {
   pageSize: number;
   totalPages: number;
 }
+
+export interface AboutObjective {
+  id: string;
+  indexNumber: string;
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface AboutTimelinePlaceholder {
+  id: string;
+  sequenceNumber: string;
+  periodPlaceholder: LocalizedText;
+  titlePlaceholder: LocalizedText;
+  descriptionPlaceholder: LocalizedText;
+  sourceNote: LocalizedText;
+}
+
+export interface AdministrationPlaceholder {
+  id: string;
+  designation: LocalizedText;
+  department: LocalizedText;
+  incumbentPlaceholder: LocalizedText;
+  responsibility: LocalizedText;
+}
+
+export interface InstitutionalProfileField {
+  id: string;
+  label: LocalizedText;
+  value: LocalizedText;
+}
+
+export interface AboutPageData {
+  introduction: {
+    kicker: LocalizedText;
+    title: LocalizedText;
+    lead: LocalizedText;
+    bilingualMotto: LocalizedText;
+    governanceNotice: LocalizedText;
+  };
+  overview: {
+    heading: LocalizedText;
+    paragraphs: LocalizedText[];
+    featuredMedia: MediaAsset;
+    profileFacts: InstitutionalProfileField[];
+  };
+  vision: {
+    title: LocalizedText;
+    statement: LocalizedText;
+    elaboration: LocalizedText;
+  };
+  mission: {
+    title: LocalizedText;
+    statement: LocalizedText;
+    elaboration: LocalizedText;
+  };
+  objectives: AboutObjective[];
+  historicalTimeline: {
+    notice: LocalizedText;
+    milestones: AboutTimelinePlaceholder[];
+  };
+  institutionalActivities: AcademyActivity[];
+  administration: {
+    notice: LocalizedText;
+    secondaryMedia: MediaAsset;
+    offices: AdministrationPlaceholder[];
+  };
+  relatedLinks: Array<{
+    id: string;
+    label: LocalizedText;
+    category: LocalizedText;
+    description: LocalizedText;
+    path: string;
+  }>;
+}
+
